@@ -159,11 +159,14 @@ jobs:
               working USB from this build. Details and the hardware checklist
               are in `docs/USB-WIFI-STATUS.md` on the release branch.
 
-            ### Experimental build
-            This is a pre-release for hardware validation. The WiFi path is
-            the shipped, working feature. USB is wired and unproven. If you
-            are after a known-good WiFi-only build, use the previous
-            pre-release instead.
+            ### Stability
+            WiFi (lean `eth0` over ESP-hosted IPC shmem) is QEMU
+            boot-tested on all devices before release. **USB (DWC2) is
+            experimental**: wired and probed, but never validated on real
+            hardware - QEMU does not model the ESP32-S3 USB peripheral.
+            See `docs/USB-WIFI-STATUS.md`. Hyphenated tags (e.g.
+            `-exp.1`) publish as pre-releases; a plain `vX.Y.Z` tag like
+            this one publishes as stable.
 
             ### Supported Devices
             - **r8n8**: 8MB PSRAM + 8MB Flash (768KB /data)
