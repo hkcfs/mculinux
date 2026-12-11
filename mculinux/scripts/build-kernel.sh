@@ -72,6 +72,7 @@ sentinel_ok() { # $1 = patch basename (000N-...)
         0007*) [ -f "$KSRC/arch/xtensa/boot/dts/esp32s3.dtsi" ] ;;
         0008*) [ -f "$KSRC/drivers/gpio/gpio-esp32s3.c" ] ;;
         0009*) [ -f "$KSRC/drivers/net/ethernet/esp32-wifi-shmem.c" ] ;;
+        0010*) grep -qF "cpu-fixed-clock" "$KSRC/arch/xtensa/boot/dts/esp32s3.dtsi" 2>/dev/null ;;
         *) return 1 ;;
     esac
 }
